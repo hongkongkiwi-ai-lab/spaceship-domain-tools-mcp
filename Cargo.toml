@@ -1,0 +1,17 @@
+[package]
+name = "spaceship-domain-tools-mcp"
+version = "0.1.0"
+edition = "2024"
+description = "Fast Rust MCP server (stdio, Streamable HTTP, CLI) for Spaceship domains, safe merge-write DNS, contacts, transfers, and security guardrails."
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+ureq = { version = "3", features = ["socks-proxy"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
