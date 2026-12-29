@@ -2,6 +2,16 @@
 
 Fast Rust MCP server (`stdio`, Streamable HTTP `serve`, and direct `cli`/`call`) for Spaceship domains, safe merge-write DNS, contacts, transfers, and security guardrails against the [Spaceship API v1](https://docs.spaceship.dev).
 
+See [SKILL.md](SKILL.md) for agent usage guidance and safety rules.
+
+## Installation
+
+```bash
+cargo install --git https://github.com/hongkongkiwi-ai-lab/spaceship-domain-tools-mcp --locked
+# or build locally:
+cargo build --release
+```
+
 ## Tools
 
 Tools and action enums are dynamically filtered in `tools/list` (and enforced on `tools/call`) based on your security policy and feature filters:
@@ -59,6 +69,24 @@ spaceship-domain-tools-mcp serve --host 0.0.0.0 --port 8080 --api-key "$SPACESHI
 spaceship-domain-tools-mcp list-tools
 spaceship-domain-tools-mcp cli domains --args '{"action":"list","take":10}'
 spaceship-domain-tools-mcp call dns --args '{"action":"security_audit","domain":"example.com"}'
+```
+
+### MCP Client Configuration (`mcpServers`)
+
+```json
+{
+  "mcpServers": {
+    "spaceship": {
+      "command": "/path/to/spaceship-domain-tools-mcp",
+      "args": ["stdio"],
+      "env": {
+        "SPACESHIP_API_KEY": "your-api-key",
+        "SPACESHIP_API_SECRET": "your-api-secret",
+        "SPACESHIP_MODE": "free-write"
+      }
+    }
+  }
+}
 ```
 
 ## Containers (Docker & Apple Container)
